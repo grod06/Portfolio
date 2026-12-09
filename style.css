@@ -1,0 +1,388 @@
+:root {
+  --cream: #f6ffd0;
+  --ink: #1b110b;
+  --white: #ffffff;
+  --green: #9cdcb7;
+  --purple: #6D58E0;
+  --blue: #b8c3db;
+  --cyan: #398f90;
+  --darkgray: #2f3546;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Lexend", sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+h1, h2, blockquote {
+  font-family: "Instrument Serif", serif;
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); }
+
+/* The inner column that keeps content centered */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Two columns: heading left, text right */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 85vh;
+  display: flex;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url("images/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  color: var(--cream);
+  align-items: stretch;
+}
+
+.hero-inner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.hero h1 { font-size: clamp(3rem, 8vw, 6rem); }
+
+.hero-sub {
+  max-width: 22rem;
+  margin: 0 0 1.5rem;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  background: var(--purple);
+  color: var(--cream);
+  padding: 0.75rem 5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.button:hover { transform: translateY(-2px); }
+
+/* ---------- Story ---------- */
+.story {
+  background: var(--blue);
+  padding: 5rem 0;
+}
+
+.story blockquote {
+  font-style: bold;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  margin-top: 4rem;
+}
+
+/* ---------- Photo strip ---------- */
+.strip {
+  height: 260px;
+  background-image: url("images/earth.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* ---------- Projects ---------- */
+.projects {
+  background: var(--darkgray);
+  color: var(--cream);
+  padding: 6rem 0;
+}
+
+.projects-list h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.projects-list p {
+  margin: 0 0 1.5rem;
+}
+
+.project-item {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+
+.project-item img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+  order: 2;
+}
+
+.button.light { margin-top: 2rem; }
+
+/* ---------- Skills ---------- */
+
+.skills {
+  background: var(--cream);
+  padding: 5rem 0;
+}
+
+.skills-intro {
+  margin: 1.25rem 0 0;
+  font-size: 1.05rem;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin-top: 5rem;
+}
+
+.skills h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
+}
+
+.skills p {
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+.button.dark {
+  background: var(--purple);
+  color: var(--cream);
+  font-size: 0.85rem;
+  padding: 0.75rem 5rem;
+}
+
+/* ---------- Reflections ---------- */
+.reflection {
+  background: var(--blue);
+  padding: 5rem 0;
+}
+
+.reflection blockquote {
+  font-style: bold;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  margin-top: 4rem;
+}
+
+.reflection .button,
+.two-col .button {
+  justify-self: start;
+  width: fit-content;
+  text-align: center;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  background: var(--blue);
+  padding: 4rem 0;
+}
+
+/* ---------- Nav bar ---------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--darkgray);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.logo {
+  font-family: "Lexend", sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.site-nav nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.site-nav nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.site-nav nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--darkgray);
+  color: var(--cream);
+  padding: 3rem 0;
+  border-top: 1px solid #ddd;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr 1fr;
+  gap: 2rem;
+}
+
+.footer-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-grid a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.footer-grid a:hover { text-decoration: underline; }
+
+.follow {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 2rem 0 0.75rem;
+}
+
+.social {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.footer-main li {
+  margin-bottom: 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-small li {
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---------- Inner page header ---------- */
+.page-header {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("images/earth.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  padding: 8rem 0 6rem;
+}
+
+.page-header h1 {
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  margin-bottom: 1rem;
+}
+
+.page-header p { max-width: 32rem; margin: 0; }
+
+/* ---------- Shared page sections ---------- */
+.skills, .projects, .reflection, .contact { padding: 2rem 0; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.projects-stack > div { margin-bottom: 3.5rem; }
+.projects-stack h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1rem; }
+
+.narrow { max-width: 1100px; }
+.narrow p {
+  max-width: 760px;
+  margin: 1.25rem 0 0;
+}
+
+/* Highlight the current page in the nav */
+.site-nav nav a.active { text-decoration: underline; text-underline-offset: 6px; }
+
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 700px) {
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+.story,
+  .services { padding: 3.5rem 0; }
+
+.strip { height: 180px; }
+
+.site-nav nav { gap: 1rem; }
+  .logo { font-size: 1rem; }
+
+.footer-grid {
+  grid-template-columns: 1fr 1fr; }
+
+.footer-brand { grid-column: 1 / -1; }
+
+.skills { padding: 3.5rem 0; }
+
+.skills-grid {
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.skills-grid { grid-template-columns: 1fr; }
+.page-header { padding: 3.5rem 0 2rem; }
+
+.project-item {
+  grid-template-columns: 1fr;
+}
+
+.project-item img {
+  order: 0;   /* image goes back above the text on phones */
+}
+
+}
